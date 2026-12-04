@@ -55,7 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <Footer
           eyebrow="Vault 42"
-          blurb="Vault 42 is live with augmented axe throwing inside a reclaimed post-apocalyptic HEX Corp world. Hexforce Laser Tag and Hexcape escape rooms are sector locked — coming soon."
+          blurb="Vault 42 is live with augmented axe throwing. Hexforce Laser Tag and Hexcape escape rooms are sector locked — coming soon."
           columns={footerColumns}
           social={socialLinks}
           copyright="Vault 42® is a registered trade mark of Hex Box Limited"

@@ -11,7 +11,7 @@ const attractions = [
     tag: "Vault 42 Axe Throwing — Live Now",
     title: "Augmented Champ Throw lanes",
     description: "Moving targets, real-time scoring and 16 interactive game modes for every skill level.",
-    bullets: ["Individual, group and corporate lanes", "Guided by your Vault Custodians"],
+    bullets: ["Pairs, group and corporate lanes", "Guided by your Vault Custodians"],
     actions: [{ label: "Explore Axe Throwing", href: "/axe-throwing" }],
   },
   {

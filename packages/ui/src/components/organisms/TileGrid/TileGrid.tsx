@@ -10,11 +10,12 @@ export type TileGridItem = {
 export type TileGridProps = {
   items: TileGridItem[];
   variant?: InfoTileVariant;
-  columns?: 2 | 3 | 4;
+  columns?: 1 | 2 | 3 | 4;
   className?: string;
 };
 
 const columnClasses: Record<NonNullable<TileGridProps["columns"]>, string> = {
+  1: "",
   2: "sm:grid-cols-2",
   3: "sm:grid-cols-2 lg:grid-cols-3",
   4: "sm:grid-cols-2 lg:grid-cols-4",

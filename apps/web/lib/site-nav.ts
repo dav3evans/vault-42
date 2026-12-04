@@ -1,12 +1,5 @@
 export const primaryNav = [
-  {
-    label: "Attractions",
-    items: [
-      // Laser Tag and Escape Rooms rejoin this list once they're live — the full /attractions
-      // overview page stays unlinked for now rather than listing what isn't bookable yet.
-      { label: "Axe Throwing", href: "/axe-throwing" },
-    ],
-  },
+  { label: "Axe Throwing", href: "/axe-throwing" },
   { label: "Parties & Events", href: "/parties" },
   { label: "Special Events", href: "/events" },
   { label: "Contact", href: "/contact" },

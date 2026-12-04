@@ -45,10 +45,6 @@ export default function Home() {
               />
             </div>
           ),
-          items: [
-            { label: "Live now", text: "Vault 42 Axe Throwing — digital Champ Throw lanes, open today." },
-            { label: "After hours", text: "HEX Corp Sabotage — an 18+ immersive murder mystery night." },
-          ],
           chipActions: [{ label: "Call 02476 954242", href: "tel:02476954242" }],
         }}
       />
@@ -56,12 +52,11 @@ export default function Home() {
       <div className="mx-auto -mt-7 max-w-(--container-max) px-3.5">
         <TileGrid
           variant="quick"
-          columns={4}
+          columns={3}
           items={[
             { title: "Book Axe Throwing", description: "High-tech Champ Throw lanes with 16 interactive game modes." },
-            { title: "Special Events", description: "HEX Corp Sabotage — an 18+ immersive murder mystery night." },
             { title: "Call Us", description: "02476 954242 for group bookings, questions or launch info." },
-            { title: "Find Us", description: "Unit 1 - 2, Closers Business Centre, Avenue Road, Nuneaton." },
+            { title: "Find Us", description: "Unit 1 - 2, Closers Business Centre, Avenue Road, Nuneaton, CV11 4ND." },
           ]}
         />
       </div>
@@ -70,8 +65,6 @@ export default function Home() {
         className="mt-9"
         items={[
           "AUGMENTED AXE THROWING",
-          "CHAMP THROW GAME MODES",
-          "HEX CORP SABOTAGE NIGHTS",
           "BIRTHDAY PARTIES",
           "CORPORATE GROUPS",
           "VAULT CUSTODIAN GUIDED",
@@ -88,17 +81,22 @@ export default function Home() {
         description="In a world ravaged by the Great Collapse, HEX Corp's once-thriving technological sanctuary stands waiting to be reclaimed. As an Explorer, you'll test your precision in augmented axe throwing and uncover the HEX Corp Sabotage after hours."
         steps={[
           { number: "01", text: "Augmented axe throwing — moving targets, real-time scoring, 16 game modes." },
-          { number: "02", text: "After hours: HEX Corp Sabotage, an 18+ immersive murder mystery night." },
-          { number: "03", text: "Mobile-first layout: clear actions, visible pricing, sticky booking buttons." },
+          { number: "02", text: "Dynamic scoring and instant feedback — track every throw and climb the leaderboard." },
+          { number: "03", text: "Guided by expert Vault Custodians — built for solo survivors, squads, corporate groups and birthday celebrations." },
         ]}
         media={
-          <Image
-            src="/brand/guide-vine-lights.webp"
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 430px, 100vw"
-            className="object-cover"
-          />
+          <>
+            <Image
+              src="/brand/guide-vine-lights.webp"
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 430px, 100vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 z-10 flex items-center justify-center border-2 border-dashed border-red bg-black/55">
+              <span className="text-2xl font-bold uppercase tracking-wide text-red">Replace Image</span>
+            </div>
+          </>
         }
       />
 
@@ -114,7 +112,7 @@ export default function Home() {
             bullets={[
               "Dynamic scoring and live feedback keep every session fresh.",
               "Perfect for all skill levels, from first-timers to seasoned throwers.",
-              "Individual, group and corporate lanes, plus party bookings by enquiry.",
+              "Pairs, group and corporate lanes, plus party bookings by enquiry.",
             ]}
             actions={[
               { label: "Book Axe Throwing", href: bookingHref },
@@ -136,51 +134,21 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-(--container-max) px-3.5 py-[86px]" id="special-events">
-        <Heading as="h2" size="section" className="mb-8">
-          Something darker <Accent>after hours</Accent>
-        </Heading>
-        <CtaCard
-          tag="18+ · Night Operations"
-          title="HEX Corp Sabotage: an immersive murder mystery night"
-          description="A traitor is loose inside HEX Corp. Explorers work the case using live axe-throwing target trials to unlock evidence and catch them — before the night is out."
-          bullets={[
-            "Interactive investigation led by an in-character Game Master.",
-            "Built for adult groups, work nights out and private celebrations.",
-            "Corporate and private venue hire available — dates and pricing confirmed soon.",
-          ]}
-          actions={[{ label: "Explore Special Events", href: "/events" }]}
-        />
-      </section>
-
       <section className="mx-auto max-w-(--container-max) px-3.5 py-[86px]" id="groups">
         <Heading as="h2" size="section" className="mb-8">
           Built for <Accent>birthdays, groups and team days</Accent>
         </Heading>
-        <div className="grid grid-cols-1 gap-5.5 lg:grid-cols-2">
-          <TileGridPanel
-            title="Perfect for"
-            variant="muted"
-            columns={2}
-            items={[
-              { title: "Birthday Parties", description: "Private party room packages with food and refreshments, by enquiry." },
-              { title: "Corporate Team-Building", description: "Great for breaking routine, building energy and getting people properly involved rather than just standing around." },
-              { title: "Youth Groups & Scouts", description: "Mission-led play that works brilliantly for organised groups and repeat visits." },
-              { title: "SEN-Friendly Sessions", description: "A more considered option for groups that need calmer, more manageable experiences — ask when you book." },
-            ]}
-          />
-          <TileGridPanel
-            title="Why Vault 42?"
-            variant="feature"
-            columns={2}
-            items={[
-              { title: "Immersive world", description: "Strong theming, reclaimed HEX Corp identity and a memorable visual style." },
-              { title: "Real gameplay", description: "Champ Throw delivers a proper interactive system, not static props." },
-              { title: "Simple booking path", description: "Clear offers, visible prices, direct call option and mobile-friendly action buttons." },
-              { title: "After-hours events", description: "HEX Corp Sabotage brings a different kind of night out, built around the same lanes." },
-            ]}
-          />
-        </div>
+        <TileGridPanel
+          title="Perfect for"
+          variant="muted"
+          columns={4}
+          items={[
+            { title: "Birthday Parties", description: "Private party packages with food and refreshments, by enquiry." },
+            { title: "Corporate Team-Building", description: "Great for breaking routine, building energy and getting people properly involved rather than just standing around." },
+            { title: "Youth Groups & Scouts", description: "Mission-led play that works brilliantly for organised groups and repeat visits." },
+            { title: "SEN-Friendly Sessions", description: "A more considered option for groups that need calmer, more manageable experiences — ask when you book." },
+          ]}
+        />
       </section>
 
       <section className="mx-auto max-w-(--container-max) px-3.5 py-[86px]" id="book">
@@ -209,7 +177,6 @@ export default function Home() {
                 vault42.uk
               </ContactItem>
               <ContactItem label="Address">Unit 1 - 2, Closers Business Centre, Avenue Road, Nuneaton, CV11 4ND</ContactItem>
-              <ContactItem label="Trade mark">Vault 42® is a registered trade mark of Hex Box Limited</ContactItem>
             </div>
           </Panel>
         </div>

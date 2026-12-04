@@ -24,7 +24,41 @@ export default function AxeThrowingPage() {
         ]}
       />
 
-      <section className="mx-auto grid max-w-(--container-max) grid-cols-1 gap-5 px-3.5 py-16 lg:grid-cols-2">
+      <section id="pricing" className="mx-auto max-w-(--container-max) px-3.5 py-16">
+        <Heading as="h2" size="section" className="mb-8">
+          Simple pricing. <Accent>Easy to book.</Accent>
+        </Heading>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-[1fr_320px]">
+          <PriceCard
+            title="Digital Champ Throw"
+            description="Pricing drops as your group grows — no hidden fees, no deposit games."
+            rows={[
+              { label: "2 Players", value: "£24 pp" },
+              { label: "3 Players", value: "£23 pp" },
+              { label: "4 Players", value: "£22 pp" },
+              { label: "5 Players", value: "£21 pp" },
+              { label: "6 Players", value: "£20 pp" },
+            ]}
+            note="Bigger group or a private party room? Get in touch and we'll confirm pricing for you."
+          />
+          <Panel>
+            <Heading as="h3" size="card" className="mb-4">
+              Ready to throw?
+            </Heading>
+            <p className="mb-5 text-[0.93rem] leading-[1.68] text-text/68">
+              Book your lane online now, or call and a Vault Custodian will sort it for you today.
+            </p>
+            <div className="grid gap-3">
+              <Button href={bookingHref}>Book Axe Throwing</Button>
+              <Button href="tel:02476954242" variant="secondary">
+                Call 02476 954242
+              </Button>
+            </div>
+          </Panel>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-(--container-max) grid-cols-1 gap-5 px-3.5 pb-16 lg:grid-cols-2">
         <Panel>
           <Tag tone="gold" className="mb-3 block">
             How it works
@@ -64,45 +98,11 @@ export default function AxeThrowingPage() {
           variant="feature"
           columns={3}
           items={[
-            { title: "Individual & Pairs", description: "Book a single lane for a quick session — pricing scales down per player as your group grows." },
-            { title: "Groups", description: "Book multiple lanes together for friends, celebrations or a casual get-together." },
+            { title: "Lanes for 2 to 6 players", description: "Pricing scales down per player as your group grows. Perfect for friends, celebrations or a casual get-together." },
             { title: "Corporate Sessions", description: "A sharper alternative to the usual team day, with guided competitive formats." },
+            { title: "Birthday Parties", description: "Celebrate on dedicated lanes — ask about party packages with food and refreshments." },
           ]}
         />
-      </section>
-
-      <section id="pricing" className="mx-auto max-w-(--container-max) px-3.5 pb-16">
-        <Heading as="h2" size="section" className="mb-8">
-          Simple pricing. <Accent>Easy to book.</Accent>
-        </Heading>
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-[1fr_320px]">
-          <PriceCard
-            title="Digital Champ Throw"
-            description="Pricing drops as your group grows — no hidden fees, no deposit games."
-            rows={[
-              { label: "2 Players", value: "£24 pp" },
-              { label: "3 Players", value: "£23 pp" },
-              { label: "4 Players", value: "£22 pp" },
-              { label: "5 Players", value: "£21 pp" },
-              { label: "6 Players", value: "£20 pp" },
-            ]}
-            note="Bigger group or a private party room? Get in touch and we'll confirm pricing for you."
-          />
-          <Panel>
-            <Heading as="h3" size="card" className="mb-4">
-              Ready to throw?
-            </Heading>
-            <p className="mb-5 text-[0.93rem] leading-[1.68] text-text/68">
-              Book your lane online now, or call and a Vault Custodian will sort it for you today.
-            </p>
-            <div className="grid gap-3">
-              <Button href={bookingHref}>Book Axe Throwing</Button>
-              <Button href="tel:02476954242" variant="secondary">
-                Call 02476 954242
-              </Button>
-            </div>
-          </Panel>
-        </div>
       </section>
     </>
   );
