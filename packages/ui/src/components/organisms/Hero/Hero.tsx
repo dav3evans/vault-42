@@ -87,7 +87,9 @@ export function Hero({
       className={cn(
         "relative overflow-hidden",
         !fill && "bg-bg",
-        fill ? "flex flex-1 flex-col justify-center pt-4 pb-10" : "min-h-[100svh] pt-[34px] pb-[70px]",
+        fill
+          ? "flex flex-1 flex-col justify-center pt-4 pb-10 lg:[@media(max-height:820px)]:pt-3 lg:[@media(max-height:820px)]:pb-6"
+          : "min-h-[100svh] pt-[34px] pb-[70px]",
         className,
       )}
       style={backgroundImage ? heroBackground(backgroundImage) : undefined}
@@ -143,7 +145,9 @@ export function Hero({
                 {card.statusNote && <StatusPill label={card.statusNote} tone={card.statusTone} />}
               </div>
             )}
-            {card.logo && <div className="px-6 pt-6 pb-3.5">{card.logo}</div>}
+            {card.logo && (
+              <div className={cn("px-6 pt-6 pb-3.5", fill && "lg:[@media(max-height:820px)]:pt-4")}>{card.logo}</div>
+            )}
             <div className="grid gap-3 px-6 pb-6">
               {card.items?.map((item) => (
                 <p key={item.label} className="text-base leading-[1.72] text-text/74">
@@ -151,7 +155,7 @@ export function Hero({
                 </p>
               ))}
               {card.actions && card.actions.length > 0 && (
-                <div className="mt-1 grid gap-3">
+                <div className={cn("mt-1 grid gap-3", fill && "lg:[@media(max-height:820px)]:gap-2")}>
                   {card.actions.map((action) => (
                     <Button key={action.label} href={action.href} variant={action.variant ?? "primary"} className="w-full">
                       {action.label}

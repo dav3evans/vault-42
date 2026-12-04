@@ -10,18 +10,14 @@ focused on axe throwing only. Every old route redirects into the matching sectio
 
 - [ ] **Lane photos** — the "How it works" image is still the vine-lights brand shot. Swap in a
       real photo of the lanes in `apps/web/app/page.tsx` when one's available.
-- [ ] **Axe Throwing minimum age** — still no number. The FAQ asks people to call before booking for
-      younger throwers.
-- [ ] **Cancellation terms** — the FAQ says Wanna Book shows the cancellation terms at checkout.
-      Confirm that's true of the live Wanna Book listing.
 - [ ] **Instagram** — placeholder only (dimmed icon, not a live link) in the footer. Add the real
       `href` in `apps/web/lib/site-nav.ts` (`socialLinks`) once there's an account.
 
-## Needs a decision
+## Keep in mind
 
-- [ ] **Terms & Privacy pages** — removed with everything else. The site currently collects no data
-      (no forms, no analytics; booking happens on Wanna Book), but a privacy policy is needed again
-      the moment a form, analytics or embedded map is added. The old pages are in git history.
+- **Privacy notice** (`apps/web/app/privacy/page.tsx`) says the site has no forms, analytics,
+  tracking cookies or embedded maps. Adding any of those means updating the notice, and analytics or a
+  map embed also needs a cookie consent banner.
 
 ---
 
@@ -34,3 +30,7 @@ focused on axe throwing only. Every old route redirects into the matching sectio
       Privacy and Pricing. No "coming soon" content, no lore, no food or party-room promises (there's
       no kitchen; the page only says drinks and snacks are on hand).
 - [x] Digital waiver provider and Special Events pricing — no longer referenced anywhere on the site.
+- [x] Axe Throwing minimum age — over 14s only, stated in the FAQ.
+- [x] Cancellation terms — confirmed the live Wanna Book listing shows them at checkout, as the FAQ says.
+- [x] Terms & Privacy — no terms page needed (booking terms live on Wanna Book). Added a short privacy
+      notice at `/privacy`, linked from the footer, covering host logs, Wanna Book bookings and calls/emails.

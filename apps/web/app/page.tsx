@@ -24,7 +24,7 @@ const faqs = [
   },
   {
     question: "Is there a minimum age?",
-    answer: "Yes. If you're bringing younger throwers, give us a call before you book and we'll confirm whether it's a good fit.",
+    answer: "Yes. Axe throwing is for over 14s only.",
   },
   {
     question: "What should I wear?",
@@ -84,8 +84,8 @@ export default function Home() {
             ),
             actions: [
               { label: "Book Axe Throwing", href: bookingHref },
-              { label: "See Prices", href: "#axe-throwing", variant: "secondary" },
-              { label: `Call ${siteContact.phone}`, href: siteContact.phoneHref, variant: "secondary" },
+              { label: "Pricing", href: "#axe-throwing", variant: "secondary" },
+              { label: "Get in Touch", href: "#book", variant: "secondary" },
             ],
           }}
         />
@@ -95,15 +95,27 @@ export default function Home() {
             variant="quick"
             columns={3}
             items={[
-              { title: "Book Online", description: "Pick a time and your group size on Wanna Book. It takes a couple of minutes." },
-              { title: "Call Us", description: `${siteContact.phone} for bigger groups, birthdays or any questions.` },
-              { title: "Find Us", description: siteContact.address },
+              {
+                title: "Book Online",
+                description: "Pick a time and your group size on Wanna Book. It takes a couple of minutes.",
+                action: { label: "Book now", href: bookingHref },
+              },
+              {
+                title: "Call Us",
+                description: "For bigger groups, birthdays or any questions, give us a call.",
+                action: { label: "Call us", href: siteContact.phoneHref },
+              },
+              {
+                title: "Find Us",
+                description: siteContact.address,
+                action: { label: "Get directions", href: siteContact.directionsHref, external: true },
+              },
             ]}
           />
         </div>
 
         <Marquee
-          className="mt-9"
+          className="mt-9 lg:[@media(max-height:820px)]:mt-6"
           items={["DIGITAL AXE THROWING", "LIVE SCORING", "16 GAME MODES", "BIRTHDAYS", "TEAM DAYS"]}
         />
       </div>
@@ -194,7 +206,7 @@ export default function Home() {
               <a href="#book" className="text-gold no-underline">
                 Get in touch
               </a>{" "}
-              and we&apos;ll tell you all you need to know.
+              and we&apos;ll be happy to help.
             </p>
           </div>
           <FaqAccordion items={faqs} />

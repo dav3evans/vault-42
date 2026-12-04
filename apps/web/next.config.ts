@@ -10,7 +10,6 @@ const retiredRoutes: Record<string, string> = {
   "/policies": "/#faqs",
   "/safety": "/#faqs",
   "/terms": "/#faqs",
-  "/privacy": "/",
   "/contact": "/#book",
   "/attractions": "/",
   "/attractions/:path*": "/",

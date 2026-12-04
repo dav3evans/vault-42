@@ -23,20 +23,29 @@ const titleTone: Record<NonNullable<InfoTileVariant>, string> = {
   muted: "text-text",
 };
 
+export type InfoTileAction = {
+  label: string;
+  href: string;
+  /** Opens in a new tab, e.g. a maps link. */
+  external?: boolean;
+};
+
 export type InfoTileProps = {
   title: ReactNode;
   children: ReactNode;
   variant?: InfoTileVariant;
   /** Small mono meta lines under the description, e.g. room duration/players/difficulty. */
   meta?: string[];
+  /** A small arrow link pinned to the bottom of the tile, so links line up across a row of tiles. */
+  action?: InfoTileAction;
   className?: string;
 };
 
-export function InfoTile({ title, children, variant = "muted", meta, className }: InfoTileProps) {
+export function InfoTile({ title, children, variant = "muted", meta, action, className }: InfoTileProps) {
   const resolvedVariant = variant ?? "muted";
 
   return (
-    <div className={cn(tileStyles({ variant }), className)}>
+    <div className={cn(tileStyles({ variant }), action && "flex flex-col", className)}>
       {resolvedVariant === "quick" && (
         <span aria-hidden className="absolute inset-x-0 top-0 h-1.5 bg-warn opacity-45" />
       )}
@@ -51,6 +60,17 @@ export function InfoTile({ title, children, variant = "muted", meta, className }
               {line}
             </span>
           ))}
+        </div>
+      )}
+      {action && (
+        <div className="mt-auto pt-3 text-right">
+          <a
+            href={action.href}
+            {...(action.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            className="inline-block font-mono text-[0.62rem] uppercase tracking-[0.18em] text-gold no-underline"
+          >
+            {action.label} →
+          </a>
         </div>
       )}
     </div>

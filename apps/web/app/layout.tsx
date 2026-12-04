@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Bebas_Neue, Barlow, Barlow_Condensed, Share_Tech_Mono } from "next/font/google";
 import { Header, Footer, StickyMobileBar } from "@vault42/ui";
 import { primaryNav, footerColumns, bookingHref, socialLinks, siteContact } from "@/lib/site-nav";
@@ -58,7 +59,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           blurb={`Digital axe throwing in Nuneaton. ${siteContact.address}.`}
           columns={footerColumns}
           social={socialLinks}
-          copyright="Vault 42® is a registered trade mark of Hex Box Limited"
+          copyright={
+            <div className="flex flex-wrap justify-between gap-x-6 gap-y-2">
+              <span>Vault 42® is a registered trade mark of Hex Box Limited</span>
+              <Link href="/privacy" className="text-text/36 no-underline hover:text-gold">
+                Privacy Notice
+              </Link>
+            </div>
+          }
         />
         <StickyMobileBar primary={{ label: "Book Now", href: bookingHref }} secondary={{ label: "Call Us", href: siteContact.phoneHref }} />
       </body>

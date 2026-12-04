@@ -27,16 +27,8 @@ export const openingHours = [
 
 export const footerColumns = [
   {
-    title: "On this page",
+    title: "Quick Links",
     links: primaryNav,
-  },
-  {
-    title: "Get in touch",
-    links: [
-      { label: siteContact.phone, href: siteContact.phoneHref },
-      { label: siteContact.email, href: siteContact.emailHref },
-      { label: "Book online", href: bookingHref },
-    ],
   },
 ];
 

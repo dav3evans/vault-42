@@ -1,10 +1,11 @@
-import { InfoTile, type InfoTileVariant } from "../../molecules/InfoTile/InfoTile";
+import { InfoTile, type InfoTileAction, type InfoTileVariant } from "../../molecules/InfoTile/InfoTile";
 import { cn } from "../../../lib/cn";
 
 export type TileGridItem = {
   title: string;
   description: string;
   meta?: string[];
+  action?: InfoTileAction;
 };
 
 export type TileGridProps = {
@@ -26,7 +27,7 @@ export function TileGrid({ items, variant = "muted", columns = 3, className }: T
   return (
     <div className={cn("grid grid-cols-1 gap-3.5", columnClasses[columns], className)}>
       {items.map((item) => (
-        <InfoTile key={item.title} variant={variant} title={item.title} meta={item.meta}>
+        <InfoTile key={item.title} variant={variant} title={item.title} meta={item.meta} action={item.action}>
           {item.description}
         </InfoTile>
       ))}
