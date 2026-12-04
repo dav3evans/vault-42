@@ -8,12 +8,16 @@ export const primaryNav = [
 /** All bookings and payment go through Wanna Book — nothing is processed on vault42.uk itself. */
 export const bookingHref = "https://wannabook.online/booking/vault42";
 
+const addressLines = ["Unit 1 - 2, Closers Business Centre", "Avenue Road", "Nuneaton", "CV11 4ND"];
+
 export const siteContact = {
   phone: "02476 954242",
   phoneHref: "tel:02476954242",
   email: "hello@vault42.uk",
   emailHref: "mailto:hello@vault42.uk",
-  address: "Unit 1 - 2, Closers Business Centre, Avenue Road, Nuneaton, CV11 4ND",
+  address: addressLines.join(", "),
+  addressLines,
+  directionsHref: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addressLines.join(", "))}`,
 };
 
 export const openingHours = [

@@ -15,7 +15,7 @@ export function ActionRow({ title, description, actionLabel, href, variant = "pr
   return (
     <div className={cn("flex items-center justify-between gap-4 border border-white/5 bg-white/[0.03] p-4", className)}>
       <div>
-        <strong className="block font-display text-[1.35rem] tracking-[0.04em] text-text">{title}</strong>
+        <strong className="block font-display text-[1.35rem] tracking-[0.04em] text-gold">{title}</strong>
         <span className="mt-1 block text-base text-text/66">{description}</span>
       </div>
       <Button href={href} variant={variant} size="sm">

@@ -190,15 +190,11 @@ export default function Home() {
               Good <Accent>to know</Accent>
             </Heading>
             <p className="mt-4 max-w-[420px] text-[1.03rem] leading-[1.82] text-text/74">
-              Anything not covered here, give us a ring on{" "}
-              <a href={siteContact.phoneHref} className="text-gold no-underline">
-                {siteContact.phone}
+              Can&apos;t find the answer you&apos;re looking for?{" "}
+              <a href="#book" className="text-gold no-underline">
+                Get in touch
               </a>{" "}
-              or email{" "}
-              <a href={siteContact.emailHref} className="text-gold no-underline">
-                {siteContact.email}
-              </a>
-              .
+              and we&apos;ll tell you all you need to know.
             </p>
           </div>
           <FaqAccordion items={faqs} />
@@ -210,35 +206,41 @@ export default function Home() {
           Ready to <Accent>enter the vault?</Accent>
         </Heading>
         <div className="grid grid-cols-1 gap-5.5 lg:grid-cols-2">
-          <Panel>
+          <Panel className="h-full" innerClassName="flex h-full flex-col">
             <Heading as="h3" size="card" className="mb-5 text-[#f4e8af]">
-              Fastest booking actions
+              Location
             </Heading>
-            <div className="grid gap-3">
-              <ActionRow title="Book axe throwing" description="Instant booking via Wanna Book, our booking partner" actionLabel="Book Now" href={bookingHref} />
-              <ActionRow title="Call now" description="Bigger groups, birthdays or any questions" actionLabel={siteContact.phone} href={siteContact.phoneHref} variant="secondary" />
-              <ActionRow title="Email us" description="Send your date and numbers and we'll get back to you" actionLabel="Email" href={siteContact.emailHref} variant="secondary" />
+            <div className="grid flex-1 auto-rows-fr gap-3.5">
+              <ContactItem label="Address" className="flex flex-col justify-center">
+                <address className="not-italic">{siteContact.address}</address>
+                <a
+                  href={siteContact.directionsHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-block font-mono text-[0.62rem] uppercase tracking-[0.18em] text-gold no-underline"
+                >
+                  Get directions →
+                </a>
+              </ContactItem>
+              <ContactItem label="Opening Hours" className="flex flex-col justify-center">
+                <div className="grid gap-3 sm:gap-2">
+                  {openingHours.map((row) => (
+                    <div key={row.days} className="flex flex-col sm:flex-row sm:justify-between sm:gap-4">
+                      <span className="text-text/72">{row.days}</span>
+                      <span className="whitespace-nowrap">{row.hours}</span>
+                    </div>
+                  ))}
+                </div>
+              </ContactItem>
             </div>
           </Panel>
-          <Panel>
+          <Panel className="h-full" innerClassName="flex h-full flex-col">
             <Heading as="h3" size="card" className="mb-5 text-[#f4e8af]">
-              Contact & location
+              Questions? Get in touch
             </Heading>
-            <div className="grid gap-3.5">
-              <ContactItem label="Phone" href={siteContact.phoneHref}>
-                {siteContact.phone}
-              </ContactItem>
-              <ContactItem label="Email" href={siteContact.emailHref}>
-                {siteContact.email}
-              </ContactItem>
-              <ContactItem label="Address">{siteContact.address}</ContactItem>
-              <ContactItem label="Opening Hours">
-                {openingHours.map((row) => (
-                  <div key={row.days}>
-                    {row.days}: {row.hours}
-                  </div>
-                ))}
-              </ContactItem>
+            <div className="grid flex-1 auto-rows-fr gap-3.5">
+              <ActionRow title="Call now" description="Bigger groups, birthdays or any questions" actionLabel="Call Us" href={siteContact.phoneHref} variant="secondary" />
+              <ActionRow title="Email us" description="Send your date and numbers and we'll get back to you" actionLabel="Email" href={siteContact.emailHref} variant="secondary" />
             </div>
           </Panel>
         </div>
