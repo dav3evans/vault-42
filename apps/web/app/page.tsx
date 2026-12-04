@@ -135,8 +135,8 @@ export default function Home() {
         ]}
         media={
           <Image
-            src="/brand/guide-vine-lights.webp"
-            alt=""
+            src="/brand/axe-lane.webp"
+            alt="One of Vault 42's caged axe throwing lanes, with a digital target projected on the end wall"
             fill
             sizes="(min-width: 1024px) 430px, 100vw"
             className="object-cover"

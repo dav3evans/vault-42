@@ -8,8 +8,6 @@ focused on axe throwing only. Every old route redirects into the matching sectio
 
 ## Needs an answer from the business
 
-- [ ] **Lane photos** — the "How it works" image is still the vine-lights brand shot. Swap in a
-      real photo of the lanes in `apps/web/app/page.tsx` when one's available.
 - [ ] **Instagram** — placeholder only (dimmed icon, not a live link) in the footer. Add the real
       `href` in `apps/web/lib/site-nav.ts` (`socialLinks`) once there's an account.
 
@@ -34,3 +32,4 @@ focused on axe throwing only. Every old route redirects into the matching sectio
 - [x] Cancellation terms — confirmed the live Wanna Book listing shows them at checkout, as the FAQ says.
 - [x] Terms & Privacy — no terms page needed (booking terms live on Wanna Book). Added a short privacy
       notice at `/privacy`, linked from the footer, covering host logs, Wanna Book bookings and calls/emails.
+- [x] Lane photo — the "How it works" section now shows a real lane (`public/brand/axe-lane.webp`).
