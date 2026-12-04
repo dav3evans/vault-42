@@ -32,7 +32,7 @@ const categories = [
     tag: "Special Occasions",
     title: "Hen & stag parties, private hire",
     description: "Fully customisable packages for the occasions that need something a bit different.",
-    bullets: ["Private arena hire available", "Tell us what you're celebrating"],
+    bullets: ["Private venue hire available", "Tell us what you're celebrating"],
     actions: [{ label: "Special Occasions", href: "/parties/special-occasions", variant: "secondary" as const }],
   },
 ];
