@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Bebas_Neue, Barlow, Barlow_Condensed, Share_Tech_Mono } from "next/font/google";
-import { Header, Footer, StickyMobileBar } from "@vault42/ui";
+import { Header, Footer, StickyMobileBar, Overgrowth } from "@vault42/ui";
 import { primaryNav, footerColumns, bookingHref, socialLinks, siteContact } from "@/lib/site-nav";
 import "./globals.css";
 
@@ -54,6 +54,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           logo={<Image src="/brand/logo.webp" alt="Vault 42 logo" fill sizes="56px" className="object-contain" priority />}
         />
         {children}
+        <div className="pointer-events-none fixed inset-x-0 top-(--header-height) bottom-0 z-[15]">
+          <Overgrowth />
+        </div>
         <Footer
           eyebrow="Vault 42"
           blurb={`Digital axe throwing in Nuneaton. ${siteContact.address}.`}

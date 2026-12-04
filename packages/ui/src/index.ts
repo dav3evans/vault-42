@@ -39,3 +39,4 @@ export * from "./components/organisms/PageHeader/PageHeader";
 export * from "./components/organisms/FaqAccordion/FaqAccordion";
 export * from "./components/organisms/InquiryForm/InquiryForm";
 export * from "./components/organisms/VaultDoors/VaultDoors";
+export { Overgrowth } from "./components/organisms/VaultDoors/VaultDoorsFoliage";
