@@ -1,7 +1,6 @@
 export const primaryNav = [
   { label: "Axe Throwing", href: "/axe-throwing" },
   { label: "Parties & Events", href: "/parties" },
-  { label: "Special Events", href: "/events" },
   { label: "Contact", href: "/contact" },
 ];
 
