@@ -1,35 +1,12 @@
 import type { NextConfig } from "next";
 
-const retiredRoutes: Record<string, string> = {
-  "/axe-throwing": "/#axe-throwing",
-  "/pricing": "/#axe-throwing",
-  "/parties": "/#groups",
-  "/parties/:path*": "/#groups",
-  "/events": "/#groups",
-  "/food-drink": "/#faqs",
-  "/policies": "/#faqs",
-  "/safety": "/#faqs",
-  "/terms": "/#faqs",
-  "/contact": "/#book",
-  "/attractions": "/",
-  "/attractions/:path*": "/",
-  "/laser-tag": "/",
-  "/escape-rooms": "/",
-  "/membership": "/",
-  "/story": "/",
-  "/careers": "/",
-  "/news": "/",
-  "/news/:path*": "/",
-};
-
-const nextConfig: NextConfig = {
-  async redirects() {
-    return Object.entries(retiredRoutes).map(([source, destination]) => ({
-      source,
-      destination,
-      permanent: false,
-    }));
-  },
-};
+const nextConfig: NextConfig =
+  process.env.STATIC_EXPORT === "1"
+    ? {
+        output: "export",
+        trailingSlash: true,
+        images: { unoptimized: true },
+      }
+    : {};
 
 export default nextConfig;

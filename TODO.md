@@ -4,7 +4,7 @@ Living list of what's still outstanding. Update this alongside the code — when
 resolved, move it to "Resolved" with a one-line note on how.
 
 The site is now a single page (`apps/web/app/page.tsx`), built on the original homepage layout and
-focused on axe throwing only. Every old route redirects into the matching section of that page (see `apps/web/next.config.ts`).
+focused on axe throwing only. `npm run build:static` exports it as plain files for any web host (see `readme.md`).
 
 ## Needs an answer from the business
 

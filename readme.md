@@ -38,6 +38,43 @@ Run the Next.js app:
 npm run dev
 ```
 
+## Building a static copy of the site
+
+The site can be exported as plain HTML, CSS, JS and images, ready to upload to any web host. No Node
+server is needed.
+
+```bash
+npm install
+npm run build:static
+```
+
+This builds into `apps/web/out/`. Upload **the contents** of that folder (not the folder itself) to
+the root of the website on your host.
+
+What's in `out/`:
+
+- `index.html` is the home page and `privacy/index.html` is the privacy notice.
+- `404.html` is the "page not found" page. Netlify and Cloudflare Pages use it automatically. Apache
+  hosting (most cPanel-style shared hosting) uses it through the included `.htaccess` file, so make
+  sure your upload tool doesn't skip files that start with a dot.
+- `_next/` holds the CSS, JavaScript and fonts, and `brand/` holds the images.
+
+### Checking the build locally
+
+```bash
+python3 -m http.server 4173 --directory apps/web/out
+```
+
+Then open http://localhost:4173. This simple server shows its own plain error for unknown pages rather
+than `404.html`. That's expected.
+
+### Differences from the normal build
+
+- Images are served as-is rather than resized per screen size. They're already compressed WebP files,
+  so this makes little difference.
+- Page addresses end in a slash (`/privacy/`), so they work on hosts that only serve `index.html`
+  files.
+
 ## How the pieces fit together
 
 - **Design tokens** (`packages/ui/src/styles/tokens.css`) are the single source of
