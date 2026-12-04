@@ -13,7 +13,7 @@ export function NumberedStep({ number, children, className }: NumberedStepProps)
       <span className="flex h-[34px] w-[34px] items-center justify-center border border-gold/18 bg-gold/10 font-display text-[1.1rem] text-gold">
         {number}
       </span>
-      <p className="text-[0.98rem] leading-[1.72] text-text/72">{children}</p>
+      <p className="text-base leading-[1.72] text-text/72">{children}</p>
     </div>
   );
 }

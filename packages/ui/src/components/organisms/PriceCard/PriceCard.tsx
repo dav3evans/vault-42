@@ -23,7 +23,7 @@ export function PriceCard({ title, description, rows, note, className }: PriceCa
         <Heading as="h3" size="card">
           {title}
         </Heading>
-        {description && <p className="mt-2 text-[0.95rem] leading-[1.65] text-text/70">{description}</p>}
+        {description && <p className="mt-2 text-base leading-[1.65] text-text/70">{description}</p>}
       </div>
       <div className="grid gap-3 p-6">
         {rows.map((row) => (
@@ -35,7 +35,7 @@ export function PriceCard({ title, description, rows, note, className }: PriceCa
             <strong className="whitespace-nowrap text-[#f4e8af]">{row.value}</strong>
           </div>
         ))}
-        {note && <p className="mt-1 text-[0.9rem] leading-[1.68] text-text/62">{note}</p>}
+        {note && <p className="mt-1 text-base leading-[1.68] text-text/62">{note}</p>}
       </div>
     </Panel>
   );

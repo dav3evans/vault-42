@@ -30,11 +30,13 @@ export type HeroCard = {
   statusTone?: StatusPillTone;
   logo?: ReactNode;
   items?: HeroCardItem[];
+  /** Full-width buttons stacked down the card. */
+  actions?: HeroAction[];
   chipActions?: HeroAction[];
 };
 
 export type HeroProps = {
-  eyebrow: string;
+  eyebrow?: string;
   headingLead: ReactNode;
   headingAccent: ReactNode;
   headingOutline?: ReactNode;
@@ -45,8 +47,24 @@ export type HeroProps = {
   card?: HeroCard;
   /** Optional CSS background-image value, e.g. `url(/hero.webp)`. Left transparent by default. */
   backgroundImage?: string;
+  /**
+   * "screen" (default) is at least one full viewport tall. "fill" grows to fill a flex-column parent
+   * instead, centring its content and scaling the headline with viewport height, so the page can fit
+   * the hero plus whatever sits under it into the first screen. It has no background colour of its
+   * own, so the parent can carry the image (see `heroBackground`).
+   */
+  height?: "screen" | "fill";
   className?: string;
 };
+
+/** The hero's darkened background, exported so a parent block can carry it past the hero's own edge. */
+export function heroBackground(image: string) {
+  return {
+    backgroundImage: `linear-gradient(90deg, rgba(4,8,12,0.88) 0%, rgba(4,8,12,0.74) 38%, rgba(4,8,12,0.56) 68%, rgba(4,8,12,0.84) 100%), ${image}`,
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+  };
+}
 
 export function Hero({
   eyebrow,
@@ -59,37 +77,48 @@ export function Hero({
   stats,
   card,
   backgroundImage,
+  height = "screen",
   className,
 }: HeroProps) {
+  const fill = height === "fill";
+
   return (
     <section
-      className={cn("relative min-h-[100svh] overflow-hidden bg-bg pt-[34px] pb-[70px]", className)}
-      style={
-        backgroundImage
-          ? {
-              backgroundImage: `linear-gradient(90deg, rgba(4,8,12,0.88) 0%, rgba(4,8,12,0.74) 38%, rgba(4,8,12,0.56) 68%, rgba(4,8,12,0.84) 100%), ${backgroundImage}`,
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-            }
-          : undefined
-      }
+      className={cn(
+        "relative overflow-hidden",
+        !fill && "bg-bg",
+        fill ? "flex flex-1 flex-col justify-center pt-4 pb-10" : "min-h-[100svh] pt-[34px] pb-[70px]",
+        className,
+      )}
+      style={backgroundImage ? heroBackground(backgroundImage) : undefined}
     >
-      <div className="relative z-[2] mx-auto grid max-w-(--container-max) grid-cols-1 items-start gap-8 px-3.5 pt-8 lg:grid-cols-[1.08fr_0.92fr]">
-        <div className="pt-5">
-          <Eyebrow>{eyebrow}</Eyebrow>
-          <Heading as="h1" size="hero">
+      <div
+        className={cn(
+          "relative z-[2] mx-auto grid w-full max-w-(--container-max) grid-cols-1 gap-8 px-3.5 lg:grid-cols-[1.08fr_0.92fr]",
+          fill ? "items-center" : "items-start pt-8",
+        )}
+      >
+        <div className={fill ? undefined : "pt-5"}>
+          {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+          <Heading
+            as="h1"
+            size="hero"
+            className={fill ? "lg:text-[clamp(3.5rem,min(10vw,11svh),7.6rem)]" : undefined}
+          >
             {headingLead} <Accent>{headingAccent}</Accent>
             {headingOutline && <OutlineText>{headingOutline}</OutlineText>}
           </Heading>
           <p className="mt-4 max-w-[690px] text-[1.14rem] leading-[1.75] text-[#d7deea]">{lead}</p>
           {sub && <p className="mt-3 max-w-[660px] text-base leading-[1.82] text-text/74">{sub}</p>}
-          <div className="mt-7 flex flex-wrap gap-3.5">
-            {actions.map((action) => (
-              <Button key={action.label} href={action.href} variant={action.variant ?? "primary"}>
-                {action.label}
-              </Button>
-            ))}
-          </div>
+          {actions.length > 0 && (
+            <div className="mt-7 flex flex-wrap gap-3.5">
+              {actions.map((action) => (
+                <Button key={action.label} href={action.href} variant={action.variant ?? "primary"}>
+                  {action.label}
+                </Button>
+              ))}
+            </div>
+          )}
           {stats && stats.length > 0 && (
             <div className="mt-7 grid max-w-[760px] grid-cols-1 gap-3.5 sm:grid-cols-3">
               {stats.map((stat) => (
@@ -117,10 +146,19 @@ export function Hero({
             {card.logo && <div className="px-6 pt-6 pb-3.5">{card.logo}</div>}
             <div className="grid gap-3 px-6 pb-6">
               {card.items?.map((item) => (
-                <p key={item.label} className="text-[0.96rem] leading-[1.72] text-text/74">
+                <p key={item.label} className="text-base leading-[1.72] text-text/74">
                   <strong className="text-text">{item.label}:</strong> {item.text}
                 </p>
               ))}
+              {card.actions && card.actions.length > 0 && (
+                <div className="mt-1 grid gap-3">
+                  {card.actions.map((action) => (
+                    <Button key={action.label} href={action.href} variant={action.variant ?? "primary"} className="w-full">
+                      {action.label}
+                    </Button>
+                  ))}
+                </div>
+              )}
               {card.chipActions && card.chipActions.length > 0 && (
                 <div className="mt-2.5 flex flex-wrap gap-2.5">
                   {card.chipActions.map((action) => (

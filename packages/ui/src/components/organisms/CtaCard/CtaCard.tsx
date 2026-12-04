@@ -37,7 +37,7 @@ export function CtaCard({ tag, title, description, bullets, actions, className }
       <Heading as="h3" size="card" className="mb-3">
         {title}
       </Heading>
-      <p className="text-[0.97rem] leading-[1.75] text-text/72">{description}</p>
+      <p className="text-base leading-[1.75] text-text/72">{description}</p>
       {bullets && bullets.length > 0 && <BulletList items={bullets} className="mt-4" />}
       {actions && actions.length > 0 && (
         <div className="mt-auto flex flex-wrap gap-2.5 pt-5">

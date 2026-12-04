@@ -11,7 +11,7 @@ export function OutlineText({ children, className }: OutlineTextProps) {
   return (
     <span
       className={cn(
-        "block text-transparent [-webkit-text-stroke:1px_rgba(244,232,175,0.34)]",
+        "block text-transparent [-webkit-text-stroke:2px_rgba(244,232,175,0.34)]",
         className,
       )}
     >

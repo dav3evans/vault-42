@@ -8,3 +8,31 @@
   --font-condensed: var(--font-barlow-condensed), sans-serif;
   --font-mono: var(--font-share-tech-mono), monospace;
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Sticky header height. It stacks brand over nav between 521px and 759px. */
+:root {
+  --header-height: 77px;
+}
+
+@media (min-width: 521px) and (max-width: 759.98px) {
+  :root {
+    --header-height: 131px;
+  }
+}
+
+/* Keep anchored sections clear of the sticky header. In the base layer so a section can override it. */
+@layer base {
+  section[id] {
+    scroll-margin-top: var(--header-height);
+  }
+}

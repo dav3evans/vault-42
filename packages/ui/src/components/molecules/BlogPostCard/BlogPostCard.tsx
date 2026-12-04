@@ -22,7 +22,7 @@ export function BlogPostCard({ category, date, title, excerpt, href, className }
       <Heading as="h3" size="card" className="mb-3">
         {title}
       </Heading>
-      <p className="text-[0.97rem] leading-[1.75] text-text/72">{excerpt}</p>
+      <p className="text-base leading-[1.75] text-text/72">{excerpt}</p>
       <a href={href} className="mt-auto pt-5 font-condensed text-sm uppercase tracking-[0.14em] text-gold no-underline">
         Read more →
       </a>

@@ -17,7 +17,7 @@ export function Callout({ title, children, className }: CalloutProps) {
       )}
     >
       <strong className="mb-2 block font-display text-[1.7rem] tracking-[0.04em] text-text">{title}</strong>
-      <p className="text-[0.95rem] leading-[1.7] text-text/72">{children}</p>
+      <p className="text-base leading-[1.7] text-text/72">{children}</p>
     </div>
   );
 }

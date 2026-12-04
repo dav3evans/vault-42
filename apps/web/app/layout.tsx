@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     template: "%s | Vault 42",
   },
   description:
-    "Step into Vault 42 in Nuneaton for augmented axe throwing inside a reclaimed HEX Corp world. Hexforce Laser Tag and Hexcape escape rooms are sector locked, coming soon.",
+    "Digital axe throwing in Nuneaton. Moving targets, live scoring and 16 game modes, from £20 per player. Book a lane online at Vault 42.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -55,7 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <Footer
           eyebrow="Vault 42"
-          blurb="Vault 42 is live with augmented axe throwing. Hexforce Laser Tag and Hexcape escape rooms are sector locked — coming soon."
+          blurb={`Digital axe throwing in Nuneaton. ${siteContact.address}.`}
           columns={footerColumns}
           social={socialLinks}
           copyright="Vault 42® is a registered trade mark of Hex Box Limited"

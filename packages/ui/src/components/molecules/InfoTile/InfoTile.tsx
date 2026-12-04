@@ -43,7 +43,7 @@ export function InfoTile({ title, children, variant = "muted", meta, className }
       <strong className={cn("block font-display text-[1.4rem] tracking-[0.04em]", titleTone[resolvedVariant])}>
         {title}
       </strong>
-      <p className="mt-2 text-[0.93rem] leading-[1.68] text-text/68">{children}</p>
+      <p className="mt-2 text-base leading-[1.68] text-text/68">{children}</p>
       {meta && meta.length > 0 && (
         <div className="mt-3.5 grid gap-1.5">
           {meta.map((line) => (

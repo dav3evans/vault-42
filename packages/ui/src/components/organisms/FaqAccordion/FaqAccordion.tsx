@@ -25,7 +25,7 @@ export function FaqAccordion({ items, className }: FaqAccordionProps) {
               +
             </span>
           </summary>
-          <p className="mt-3 text-[0.95rem] leading-[1.72] text-text/70">{item.answer}</p>
+          <p className="mt-3 text-base leading-[1.72] text-text/70">{item.answer}</p>
         </details>
       ))}
     </div>

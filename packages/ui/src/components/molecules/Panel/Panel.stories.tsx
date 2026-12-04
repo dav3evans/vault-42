@@ -17,7 +17,7 @@ export const Default: Story = {
       <Heading as="h3" size="card" className="mb-3">
         Perfect for
       </Heading>
-      <p className="text-[0.97rem] leading-[1.75] text-text/72">
+      <p className="text-base leading-[1.75] text-text/72">
         A generic surface used across the site for cards, grouped content and callouts.
       </p>
     </Panel>
